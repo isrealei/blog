@@ -1,0 +1,114 @@
+/* general section */
+.nav-space{
+    margin-left: 100px;
+}
+
+body {
+    background-color: rgb(235, 230, 230);
+}
+
+
+body{
+    margin: 0;
+    padding: 0;
+}
+
+html{
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+.page-wrapper {
+  margin: 0;
+  padding: 0;
+}
+
+/* blog section */
+.content {
+  flex: 1; /* expands content area to push footer down */
+}
+
+#blogs{
+    
+}
+.blog-title{
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: white;
+}
+
+/* navbar section */
+.navbar{
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+    /* border: 5px solid red; */
+}
+
+.navbar-brand {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.navbar-nav {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.content-title:hover{
+    color: #0d6efd;
+    background-color: #0d6efd;
+}
+
+/* footer section */
+
+.footer-section{
+    font-weight: bold;  
+}
+
+.footer-section.nav-item{
+ color: blue;
+ font-weight: normal;
+}
+
+/* hero section */
+.hero-section {
+  background: #f8f9fa; /* soft light grey */
+}
+
+.hero-section img  {
+   border-radius: 25%;
+   padding-right: 50px;
+   object-fit: cover;
+}
+
+.hero-section h1 {
+  color: #0d6efd; /* bootstrap primary blue */
+}
+
+.hero-section p {
+  color: #333;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+
+
+
+
+/* .content{
+    border: 5px solid red;
+} */
+
+.blog-content{
+    font-size: 18px;
+    color: #444;
+    line-height: 1.6;
+    margin-top: 10px;
+}

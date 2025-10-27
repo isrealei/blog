@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles/index.css" />
+</head>
+<body>
+<%- include("partials/navbar.ejs") %>
+<div class="container mt-5">
+  <h2>Create New Post</h2>
+  <form action="/edit/<%= post.postId %>" method="POST">
+    <input type="text" name="title" value="<%= post.title %>" class="form-control my-2" required>
+    <textarea name="content" class="form-control my-2" rows="5" required><%= post.content %></textarea>
+    <button class="btn btn-success mt-2">Update</button>
+  </form>
+</div>
+
+<%- include("partials/footer.ejs") %>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Barilon Blog</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="/styles/index.css" />
+
+    <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/8a809cdb3d.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <%- include("partials/navbar.ejs") %>
+
+            <!-- Hero Section -->
+            <section class="content hero-section">
+                <div class="container col-xxl-8 px-4 py-5">
+                    <div class="row flex-lg-row-reverse align-items-center g-5 py-5">
+                        <div class="col-10 col-sm-8 col-lg-6">
+                            <img src="/images/first.jpeg" class="d-block mx-lg-auto img-fluid rounded-4 shadow"
+                                alt="DevOps Automation" width="700" height="500" loading="lazy" />
+                        </div>
+                        <div class="col-lg-6">
+                            <h1 class="display-5 fw-bold lh-1 mb-3 text-primary">
+                                Automate. Integrate. Deliver Faster.
+                            </h1>
+                            <p class="lead">
+                                Welcome to <strong>Barilon Blog</strong> — your hub for everything
+                                <strong>DevOps</strong>. Learn how to bridge development and operations with automation,
+                                CI/CD pipelines, infrastructure as code, and modern cloud practices. Master the tools
+                                that make engineering faster, smarter, and more reliable.
+                            </p>
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-start mt-4">
+                                <a href="#blogs" class="btn btn-primary btn-m w-100 w-md-auto me-md-2">
+                                    Read Articles
+                                </a>
+                                <a href="/new" class="btn btn-outline-secondary btn-m w-100 w-md-auto">
+                                    Create a Post
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Blog Section -->
+            <section class="content" id="blogs">
+                <div class="container mt-5">
+                    <div class="row">
+                        <div class="col-12">
+                            <h1 class="fw-bold">BREAKING NEWS</h1>
+                        </div>
+                        <div class="col-12">
+                            <h3>Here are list of articles published by authors!</h3>
+                        </div>
+                        <% if (!locals.posts) { %>
+                            <p>Sorry, there are no blog posts yet 😔 Check back later!</p>
+                            <% } %>
+                    </div>
+
+                    <div class="container">
+                        <div class="row blog-box mt-4">
+                            <ul class="blog-posts p-0">
+                                <% if (locals.posts) { %>
+                                    <% posts.forEach(post=> { %>
+                                        <li class="mb-4 pb-3 border-bottom">
+                                            <div class="d-flex justify-content-between align-items-start">
+                                                <!-- Left Side: Title + Content -->
+                                                <div class="flex-grow-1 me-3 content">
+                                                    <h3 class="mb-2 content-title">
+                                                        <a href="#"
+                                                            class="text-decoration-none content-title text-dark">
+                                                            <%= post.title %>
+                                                        </a>
+                                                    </h3>
+                                                    <p class="blog-content mb-0 text-secondary">
+                                                        <%= post.content %>
+                                                    </p>
+                                                </div>
+
+                                                <!-- Right Side: Buttons -->
+                                                <div class="d-flex flex-shrink-0">
+                                                    <form action="/edit/<%= post.postId %>" method="GET" class="me-2">
+                                                        <button type="submit" class="btn btn-primary btn-sm">
+                                                            <i class="fa-solid fa-pen-to-square"></i> Edit
+                                                        </button>
+                                                    </form>
+                                                    <form action="/delete/<%= post.postId %>" method="GET">
+                                                        <button type="submit" class="btn btn-danger btn-sm">
+                                                            <i class="fa-solid fa-trash"></i> Delete
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <% }) %>
+                                            <% } %>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <%- include("partials/footer.ejs") %>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
